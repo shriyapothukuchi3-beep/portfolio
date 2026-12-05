@@ -33,6 +33,7 @@ const imgGrabNGoMidfi = "/images/GrabNGo_Midfi.png";
 const imgGrabNGoAllScreens = "/images/GrabNGo_allscreens.png";
 const imgGrabNGoResults = "/images/GrabNGo_Resultsfromtesting.png";
 const imgGrabNGoResults02 = "/images/GrabNGo_Resultsfromtesting02.png";
+const imgSmsHero = "/images/SMS_main.png";
 
 // ── Transparent clickable overlay helper ─────────────────────────────────────
 
@@ -94,8 +95,8 @@ function WorkPage() {
 
 function MyWorksPage() {
   return (
-        <ResponsiveCanvasPage height={3500}>
-      <div style={{ width: 1280, height: 3500, position: "relative" }}>
+    <ResponsiveCanvasPage height={4346}>
+      <div style={{ width: 1280, height: 4346, position: "relative" }}>
         <MyWorks />
         <NavigationOverlay showBack backTo="/work" />
         <TransparentLink to="/work/uxui/lune" style={{ left: 44, top: 744, width: 580, height: 784 }} />
@@ -367,6 +368,57 @@ function GrabNGoPage() {
   );
 }
 
+function SmsPage() {
+  return (
+    <ResponsiveCanvasPage height={5400}>
+      <div style={{ width: 1280, height: 5400, position: "relative" }}>
+        <UxCaseStudyDetail
+          heroImage={imgSmsHero}
+          heroAlt="Verbalytics mascot, a green train with a smiling face"
+          heroFit="contain"
+          title="Verbalytics — SMS Learning Prototype"
+          subtitle="A mobile learning concept that pairs dental education modules with short daily questions delivered by text."
+          tags={["Mobile UX", "Learning Design", "Wireframing", "Prototyping"]}
+          sections={[
+            {
+              title: "Early Wireframes",
+              paragraphs: [
+                "The sketches explore how learners could resume a lesson, open practice from the home screen, and prepare for a treatment-plan conversation using a patient scenario and goals.",
+              ],
+              images: [{ src: "/images/SMS_Wireframes.png", alt: "Notebook sketches of the learning home screen, practice list, and treatment-plan scenario" }],
+              columns: 1,
+            },
+            {
+              title: "Mid-Fidelity Explorations",
+              paragraphs: [
+                "The mid-fidelity screens show a dental implant module, a community view with streaks, and a text-message practice flow that gives learners feedback after they answer.",
+              ],
+              images: [
+                { src: "/images/SMS_midfi1.png", alt: "Dental implant module with progress and a start or resume option", className: "h-[610px] object-contain" },
+                { src: "/images/SMS_midfi2.png", alt: "Community screen with streaks, a feed, and a leaderboard link", className: "h-[610px] object-contain" },
+                { src: "/images/SMS_midfi3.png", alt: "Early SMS flow with answer replies and illustrated feedback", className: "h-[610px] object-contain" },
+              ],
+              columns: 3,
+            },
+            {
+              title: "SMS Prototype",
+              paragraphs: [
+                "The prototype presents a short multiple-choice question in a familiar messaging interface so learners can practice within a text conversation.",
+              ],
+              images: [{ src: "/images/SMS_Prototype.png", alt: "Verbalytics daily question about dental implants with four answer options", className: "mx-auto max-h-[690px] object-contain" }],
+              columns: 1,
+            },
+            {
+              title: "Demo",
+              video: { src: "/images/SMS_Demo.mp4", label: "Verbalytics SMS prototype demo" },
+            },
+          ]}
+        />
+      </div>
+    </ResponsiveCanvasPage>
+  );
+}
+
 function ConvergencePage() {
   return (
         <ResponsiveCanvasPage height={5100}>
@@ -481,6 +533,7 @@ export const router = createBrowserRouter([
   { path: "/work/uxui/lune", Component: LunePage },
   { path: "/work/uxui/pathway", Component: PathwayPage },
   { path: "/work/uxui/grabngo", Component: GrabNGoPage },
+  { path: "/work/uxui/sms", Component: SmsPage },
   { path: "/work/design", Component: MyWorksDesignPage },
   { path: "/work/design/convergence", Component: ConvergencePage },
   { path: "/work/design/cumbia", Component: CumbiaPage },

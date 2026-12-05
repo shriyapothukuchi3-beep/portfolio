@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import svgPaths from "./svg-q0lvc4xdz4";
 const imgScreenshot20260403At71217Pm2 = "/images/lune-homepage.png";
 const imgScreenshot20260403At72837Pm2 = "/images/brewcoffee-homepage.png";
@@ -151,6 +152,7 @@ function Projects() {
       <Meetup />
       <Pathway />
       <GrabNGo />
+      <SmsProject />
     </div>
   );
 }
@@ -196,6 +198,30 @@ function GrabNGo() {
         </div>
       </div>
     </div>
+  );
+}
+
+function SmsProject() {
+  return (
+    <Link
+      to="/work/uxui/sms"
+      aria-label="Verbalytics — SMS Learning Prototype"
+      className="absolute left-[44px] top-[3282px] h-[787px] w-[580px] rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f2d6cc]"
+    >
+      <div className="absolute inset-x-0 bottom-0 h-[236px] rounded-[10px] bg-[rgba(212,137,106,0.44)]" />
+      <img alt="" className="absolute inset-x-0 top-0 size-[580px] object-cover" src="/images/SMS_main.png" />
+      <p className="absolute left-[14px] right-[84px] top-[584px] font-['Clash_Display',sans-serif] text-[32px] font-semibold leading-[normal] text-[#d4896a]">
+        Verbalytics — SMS Learning Prototype
+      </p>
+      <p className="absolute inset-x-[14px] top-[676px] font-['Plus_Jakarta_Sans',sans-serif] text-[20px] leading-[normal] text-[#f2d6cc]">
+        A mobile learning concept that pairs dental education modules with short daily questions delivered by text.
+      </p>
+      <div className="absolute right-[21px] top-[574px] flex size-[60px] items-center justify-center">
+        <svg aria-hidden="true" className="size-[37.5px]" fill="none" viewBox="0 0 37.5 37.5">
+          <path d={svgPaths.pa04c200} stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
+        </svg>
+      </div>
+    </Link>
   );
 }
 

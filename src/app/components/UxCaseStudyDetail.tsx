@@ -14,19 +14,21 @@ type Section = {
   bullets?: string[];
   images?: GalleryImage[];
   columns?: 1 | 2 | 3;
+  video?: { src: string; label: string };
 };
 
 export interface UxCaseStudyDetailProps {
   heroImage: string;
   heroAlt: string;
+  heroFit?: "cover" | "contain";
   title: string;
   subtitle: string;
-  year: string;
-  duration: string;
-  tools: string;
+  year?: string;
+  duration?: string;
+  tools?: string;
   tags: string[];
-  projectUrl: string;
-  projectLabel: string;
+  projectUrl?: string;
+  projectLabel?: string;
   backTo?: string;
   sections: Section[];
 }
@@ -69,7 +71,7 @@ function MetaCard({ label, value }: { label: string; value: string }) {
   );
 }
 
-function SectionBlock({ title, paragraphs = [], bullets = [], images = [], columns = 2 }: Section) {
+function SectionBlock({ title, paragraphs = [], bullets = [], images = [], columns = 2, video }: Section) {
   const gridClass =
     columns === 1
       ? "grid-cols-1"
@@ -111,12 +113,22 @@ function SectionBlock({ title, paragraphs = [], bullets = [], images = [], colum
             >
               <img
                 alt={image.alt}
-                className={`h-full w-full object-cover ${image.className ?? ""}`}
+                className={`w-full ${image.className ?? "h-full object-cover"}`}
                 src={image.src}
               />
             </div>
           ))}
         </div>
+      )}
+      {video && (
+        <video
+          aria-label={video.label}
+          className="mt-8 block max-h-[720px] w-full rounded-[18px] border border-[rgba(242,214,204,0.16)] bg-black"
+          controls
+          playsInline
+          preload="metadata"
+          src={video.src}
+        />
       )}
     </section>
   );
@@ -125,6 +137,7 @@ function SectionBlock({ title, paragraphs = [], bullets = [], images = [], colum
 export default function UxCaseStudyDetail({
   heroImage,
   heroAlt,
+  heroFit = "cover",
   title,
   subtitle,
   year,
@@ -143,7 +156,11 @@ export default function UxCaseStudyDetail({
 
       <div className="absolute left-[76px] top-[343px] w-[1128px] pb-[160px]">
         <div className="overflow-hidden rounded-[24px] border border-[rgba(242,214,204,0.12)] bg-[rgba(122,92,84,0.16)]">
-          <img alt={heroAlt} className="block h-[780px] w-full object-cover" src={heroImage} />
+          <img
+            alt={heroAlt}
+            className={`block h-[780px] w-full ${heroFit === "contain" ? "object-contain" : "object-cover"}`}
+            src={heroImage}
+          />
         </div>
 
         <div className="mt-20">
@@ -155,11 +172,13 @@ export default function UxCaseStudyDetail({
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-3 gap-6">
-          <MetaCard label="Year" value={year} />
-          <MetaCard label="Duration" value={duration} />
-          <MetaCard label="Tools" value={tools} />
-        </div>
+        {(year || duration || tools) && (
+          <div className="mt-12 grid grid-cols-3 gap-6">
+            {year && <MetaCard label="Year" value={year} />}
+            {duration && <MetaCard label="Duration" value={duration} />}
+            {tools && <MetaCard label="Tools" value={tools} />}
+          </div>
+        )}
 
         <div className="mt-8 flex flex-wrap gap-4">
           {tags.map((tag) => (
@@ -172,14 +191,16 @@ export default function UxCaseStudyDetail({
           ))}
         </div>
 
-        <a
-          href={projectUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-10 inline-flex h-[58px] items-center rounded-[12px] bg-[#d4896a] px-8 font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#120a08] text-[20px]"
-        >
-          {projectLabel}
-        </a>
+        {projectUrl && projectLabel && (
+          <a
+            href={projectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-10 inline-flex h-[58px] items-center rounded-[12px] bg-[#d4896a] px-8 font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#120a08] text-[20px]"
+          >
+            {projectLabel}
+          </a>
+        )}
 
         {sections.map((section) => (
           <SectionBlock key={section.title} {...section} />
