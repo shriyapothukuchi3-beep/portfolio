@@ -8,9 +8,16 @@ type GalleryImage = {
   className?: string;
 };
 
+type LabeledText = { label: string; text: string };
+
+type ProjectLinkProps = { url: string; label: string };
+
 type Section = {
   title: string;
+  subtitle?: string;
   paragraphs?: string[];
+  content?: (string | LabeledText)[];
+  link?: ProjectLinkProps;
   bullets?: string[];
   images?: GalleryImage[];
   columns?: 1 | 2 | 3;
@@ -22,11 +29,9 @@ export interface UxCaseStudyDetailProps {
   heroAlt: string;
   heroFit?: "cover" | "contain";
   title: string;
-  subtitle: string;
-  year?: string;
-  duration?: string;
-  tools?: string;
-  tags: string[];
+  subtitle?: string;
+  metadata?: { label: string; value: string }[];
+  tags?: string[];
   projectUrl?: string;
   projectLabel?: string;
   backTo?: string;
@@ -71,7 +76,30 @@ function MetaCard({ label, value }: { label: string; value: string }) {
   );
 }
 
-function SectionBlock({ title, paragraphs = [], bullets = [], images = [], columns = 2, video }: Section) {
+function ProjectLink({ url, label }: ProjectLinkProps) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-10 inline-flex h-[58px] items-center rounded-[12px] bg-[#d4896a] px-8 font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#120a08] text-[20px]"
+    >
+      {label}
+    </a>
+  );
+}
+
+function SectionBlock({
+  title,
+  subtitle,
+  paragraphs = [],
+  content = paragraphs,
+  bullets = [],
+  images = [],
+  columns = 2,
+  link,
+  video,
+}: Section) {
   const gridClass =
     columns === 1
       ? "grid-cols-1"
@@ -82,13 +110,28 @@ function SectionBlock({ title, paragraphs = [], bullets = [], images = [], colum
   return (
     <section className="mt-18">
       <h2 className="font-['Clash_Display',sans-serif] font-semibold text-[#d4896a] text-[40px] leading-[1.05]">{title}</h2>
-      {paragraphs.map((paragraph, index) => (
-        <p
-          key={`${title}-paragraph-${index}`}
-          className="mt-5 font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[#f2d6cc] text-[22px] leading-[1.65]"
-        >
-          {paragraph}
-        </p>
+      {subtitle && (
+        <h3 className="mt-4 font-['Clash_Display',sans-serif] font-semibold text-[#f2d6cc] text-[28px] leading-[1.2]">
+          {subtitle}
+        </h3>
+      )}
+      {content.map((item, index) => (
+        typeof item === "string" ? (
+          <p
+            key={`${title}-paragraph-${index}`}
+            className="mt-5 font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[#f2d6cc] text-[22px] leading-[1.65]"
+          >
+            {item}
+          </p>
+        ) : (
+          <div
+            key={item.label}
+            className="mt-4 rounded-[14px] bg-[rgba(122,92,84,0.34)] px-6 py-5 font-['Plus_Jakarta_Sans',sans-serif] text-[#f2d6cc] text-[20px] leading-[1.55]"
+          >
+            <p className="font-semibold text-[#d4896a]">{item.label}</p>
+            <p className="mt-1">{item.text}</p>
+          </div>
+        )
       ))}
       {bullets.length > 0 && (
         <div className="mt-8 grid gap-4">
@@ -102,6 +145,7 @@ function SectionBlock({ title, paragraphs = [], bullets = [], images = [], colum
           ))}
         </div>
       )}
+      {link && <ProjectLink {...link} />}
       {images.length > 0 && (
         <div className={`mt-8 grid ${gridClass} gap-6`}>
           {images.map((image, index) => (
@@ -140,21 +184,19 @@ export default function UxCaseStudyDetail({
   heroFit = "cover",
   title,
   subtitle,
-  year,
-  duration,
-  tools,
-  tags,
+  metadata = [],
+  tags = [],
   projectUrl,
   projectLabel,
   backTo = "/work/uxui",
   sections,
 }: UxCaseStudyDetailProps) {
   return (
-    <div className="bg-[#120a08] relative size-full">
+    <div className="bg-[#120a08] relative min-h-full w-full">
       <Header />
       <BackChevron />
 
-      <div className="absolute left-[76px] top-[343px] w-[1128px] pb-[160px]">
+      <div className="relative mx-auto w-[1128px] pt-[343px] pb-[160px]">
         <div className="overflow-hidden rounded-[24px] border border-[rgba(242,214,204,0.12)] bg-[rgba(122,92,84,0.16)]">
           <img
             alt={heroAlt}
@@ -167,40 +209,33 @@ export default function UxCaseStudyDetail({
           <h1 className="font-['Clash_Display',sans-serif] font-semibold text-[#d4896a] text-[58px] leading-[1.02]">
             {title}
           </h1>
-          <p className="mt-8 max-w-[1069px] font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[#f2d6cc] text-[24px] leading-[1.6]">
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p className="mt-8 max-w-[1069px] font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[#f2d6cc] text-[24px] leading-[1.6]">
+              {subtitle}
+            </p>
+          )}
         </div>
 
-        {(year || duration || tools) && (
+        {metadata.length > 0 && (
           <div className="mt-12 grid grid-cols-3 gap-6">
-            {year && <MetaCard label="Year" value={year} />}
-            {duration && <MetaCard label="Duration" value={duration} />}
-            {tools && <MetaCard label="Tools" value={tools} />}
+            {metadata.map((item) => <MetaCard key={item.label} {...item} />)}
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          {tags.map((tag) => (
-            <div
-              key={tag}
-              className="rounded-[12px] bg-[rgba(122,92,84,0.82)] px-5 py-3 font-['Plus_Jakarta_Sans',sans-serif] font-medium text-[#f2d6cc] text-[18px] whitespace-nowrap"
-            >
-              {tag}
-            </div>
-          ))}
-        </div>
-
-        {projectUrl && projectLabel && (
-          <a
-            href={projectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-flex h-[58px] items-center rounded-[12px] bg-[#d4896a] px-8 font-['Plus_Jakarta_Sans',sans-serif] font-bold text-[#120a08] text-[20px]"
-          >
-            {projectLabel}
-          </a>
+        {tags.length > 0 && (
+          <div className="mt-8 flex flex-wrap gap-4">
+            {tags.map((tag) => (
+              <div
+                key={tag}
+                className="rounded-[12px] bg-[rgba(122,92,84,0.82)] px-5 py-3 font-['Plus_Jakarta_Sans',sans-serif] font-normal text-[#f2d6cc] text-[18px] whitespace-nowrap"
+              >
+                {tag}
+              </div>
+            ))}
+          </div>
         )}
+
+        {projectUrl && projectLabel && <ProjectLink url={projectUrl} label={projectLabel} />}
 
         {sections.map((section) => (
           <SectionBlock key={section.title} {...section} />

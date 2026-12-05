@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
 
 type ResponsiveCanvasPageProps = {
-  height: number;
+  height?: number;
   children: ReactNode;
 };
 
@@ -21,7 +21,21 @@ export default function ResponsiveCanvasPage({
   children,
 }: ResponsiveCanvasPageProps) {
   const [scale, setScale] = useState(1);
+  const [contentHeight, setContentHeight] = useState(0);
+  const contentRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    if (height !== undefined || !content) return;
+
+    const updateHeight = () => setContentHeight(content.offsetHeight);
+    const observer = new ResizeObserver(updateHeight);
+    updateHeight();
+    observer.observe(content);
+
+    return () => observer.disconnect();
+  }, [height]);
 
   useEffect(() => {
     const updateScale = () => {
@@ -65,10 +79,11 @@ export default function ResponsiveCanvasPage({
         className="mx-auto relative"
         style={{
           width: DESIGN_WIDTH * scale,
-          height: height * scale,
+          height: (height ?? contentHeight) * scale,
         }}
       >
         <div
+          ref={contentRef}
           style={{
             width: DESIGN_WIDTH,
             height,
