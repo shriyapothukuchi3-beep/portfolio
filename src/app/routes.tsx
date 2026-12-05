@@ -17,6 +17,7 @@ import CumbiaProject from "./components/CumbiaProject";
 import GalleryPage from "./components/GalleryPage";
 import ResponsiveCanvasPage from "./components/ResponsiveCanvasPage";
 import UxCaseStudyDetail from "./components/UxCaseStudyDetail";
+import VerbalyticsPage from "./VerbalyticsPage";
 
 const imgPathwayHero = "/images/Pathway_hero.png";
 const imgPathwayDrawing = "/images/Pathway_Drawing.PNG";
@@ -33,7 +34,6 @@ const imgGrabNGoMidfi = "/images/GrabNGo_Midfi.png";
 const imgGrabNGoAllScreens = "/images/GrabNGo_allscreens.png";
 const imgGrabNGoResults = "/images/GrabNGo_Resultsfromtesting.png";
 const imgGrabNGoResults02 = "/images/GrabNGo_Resultsfromtesting02.png";
-const imgSmsHero = "/images/SMS_main.png";
 
 // ── Transparent clickable overlay helper ─────────────────────────────────────
 
@@ -178,9 +178,11 @@ function PathwayPage() {
           heroAlt="Pathway concept illustration"
           title="Pathway — Smart Navigation Aid for the Visually Impaired"
           subtitle="A dual-component assistive system designed to bridge the final navigation gap: helping blind users detect door edges and locate handles without interrupting their movement."
-          year="2026"
-          duration="3 weeks"
-          tools="Procreate, Figma, Lovable"
+          metadata={[
+            { label: "Year", value: "2026" },
+            { label: "Duration", value: "3 weeks" },
+            { label: "Tools", value: "Procreate, Figma, Lovable" },
+          ]}
           tags={["Inclusive Design", "Assistive Technology", "Haptic UX", "Physical Prototype", "Mobile Design", "User Research"]}
           projectUrl="https://pathway-sound-motion.lovable.app"
           projectLabel="Open live app"
@@ -270,9 +272,11 @@ function GrabNGoPage() {
           heroAlt="Grab N Go app hero screens"
           title="Grab N Go — Food Insecurity on Campus"
           subtitle="A campus food-access service designed around the reality that students skip meals not only because of cost, but because getting food can feel slow, exhausting, and socially uncomfortable."
-          year="2026"
-          duration="3 weeks"
-          tools="Figma, Lyssna"
+          metadata={[
+            { label: "Year", value: "2026" },
+            { label: "Duration", value: "3 weeks" },
+            { label: "Tools", value: "Figma, Lyssna" },
+          ]}
           tags={["UX Research", "Card Sorting", "Tree Testing", "A/B Testing", "Usability Testing", "Mobile Design", "Social Impact"]}
           projectUrl="https://www.figma.com/proto/zNWYgat8dlpc52Ep8fwg24/A5-Grab-Go-Hi-Fi-Prototype?node-id=10-2&p=f&viewport=358%2C106%2C0.08&t=NUcNZMSimCctZfgM-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=10%3A2&page-id=0%3A1"
           projectLabel="Open prototype"
@@ -360,57 +364,6 @@ function GrabNGoPage() {
               paragraphs: [
                 "I would run contextual inquiry during real meal-time rushes. Watching students navigate the app when they are actually hungry, moving between classes, and under time pressure would reveal friction that lab-based testing simply cannot surface. I would also validate the concept with a larger participant pool.",
               ],
-            },
-          ]}
-        />
-      </div>
-    </ResponsiveCanvasPage>
-  );
-}
-
-function SmsPage() {
-  return (
-    <ResponsiveCanvasPage height={5400}>
-      <div style={{ width: 1280, height: 5400, position: "relative" }}>
-        <UxCaseStudyDetail
-          heroImage={imgSmsHero}
-          heroAlt="Verbalytics mascot, a green train with a smiling face"
-          heroFit="contain"
-          title="Verbalytics — SMS Learning Prototype"
-          subtitle="A mobile learning concept that pairs dental education modules with short daily questions delivered by text."
-          tags={["Mobile UX", "Learning Design", "Wireframing", "Prototyping"]}
-          sections={[
-            {
-              title: "Early Wireframes",
-              paragraphs: [
-                "The sketches explore how learners could resume a lesson, open practice from the home screen, and prepare for a treatment-plan conversation using a patient scenario and goals.",
-              ],
-              images: [{ src: "/images/SMS_Wireframes.png", alt: "Notebook sketches of the learning home screen, practice list, and treatment-plan scenario" }],
-              columns: 1,
-            },
-            {
-              title: "Mid-Fidelity Explorations",
-              paragraphs: [
-                "The mid-fidelity screens show a dental implant module, a community view with streaks, and a text-message practice flow that gives learners feedback after they answer.",
-              ],
-              images: [
-                { src: "/images/SMS_midfi1.png", alt: "Dental implant module with progress and a start or resume option", className: "h-[610px] object-contain" },
-                { src: "/images/SMS_midfi2.png", alt: "Community screen with streaks, a feed, and a leaderboard link", className: "h-[610px] object-contain" },
-                { src: "/images/SMS_midfi3.png", alt: "Early SMS flow with answer replies and illustrated feedback", className: "h-[610px] object-contain" },
-              ],
-              columns: 3,
-            },
-            {
-              title: "SMS Prototype",
-              paragraphs: [
-                "The prototype presents a short multiple-choice question in a familiar messaging interface so learners can practice within a text conversation.",
-              ],
-              images: [{ src: "/images/SMS_Prototype.png", alt: "Verbalytics daily question about dental implants with four answer options", className: "mx-auto max-h-[690px] object-contain" }],
-              columns: 1,
-            },
-            {
-              title: "Demo",
-              video: { src: "/images/SMS_Demo.mp4", label: "Verbalytics SMS prototype demo" },
             },
           ]}
         />
@@ -533,7 +486,7 @@ export const router = createBrowserRouter([
   { path: "/work/uxui/lune", Component: LunePage },
   { path: "/work/uxui/pathway", Component: PathwayPage },
   { path: "/work/uxui/grabngo", Component: GrabNGoPage },
-  { path: "/work/uxui/sms", Component: SmsPage },
+  { path: "/work/uxui/sms", Component: VerbalyticsPage },
   { path: "/work/design", Component: MyWorksDesignPage },
   { path: "/work/design/convergence", Component: ConvergencePage },
   { path: "/work/design/cumbia", Component: CumbiaPage },

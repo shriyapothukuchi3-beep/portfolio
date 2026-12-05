@@ -214,7 +214,7 @@ function SmsProject() {
         Verbalytics — SMS Learning Prototype
       </p>
       <p className="absolute inset-x-[14px] top-[676px] font-['Plus_Jakarta_Sans',sans-serif] text-[20px] leading-[normal] text-[#f2d6cc]">
-        A mobile learning concept that pairs dental education modules with short daily questions delivered by text.
+        An SMS-based dental training concept with short lessons, knowledge checks, and patient conversation practice.
       </p>
       <div className="absolute right-[21px] top-[574px] flex size-[60px] items-center justify-center">
         <svg aria-hidden="true" className="size-[37.5px]" fill="none" viewBox="0 0 37.5 37.5">
